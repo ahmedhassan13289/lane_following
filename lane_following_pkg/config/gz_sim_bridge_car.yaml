@@ -1,0 +1,72 @@
+# ==============================================================================
+# System Clock
+# Bridge simulation time from Gazebo to ROS 2 for frame synchronization
+# ==============================================================================
+- gz_topic_name: "/clock"
+  ros_topic_name: "/clock"
+  gz_type_name: "gz.msgs.Clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  direction: GZ_TO_ROS
+
+# ==============================================================================
+# Control & Motion
+# ==============================================================================
+# Velocity Commands: Control vehicle movement from ROS 2 to Gazebo
+- gz_topic_name: "/cmd_vel"
+  ros_topic_name: "/cmd_vel"
+  gz_type_name: "gz.msgs.Twist"
+  ros_type_name: "geometry_msgs/msg/Twist"
+  direction: ROS_TO_GZ
+
+# Odometry Feedback: Bridge estimated vehicle pose and velocity to ROS 2
+- gz_topic_name: "/model/prius_hybrid/odometry"
+  ros_topic_name: "/odom"
+  gz_type_name: "gz.msgs.Odometry"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  direction: GZ_TO_ROS
+
+# Transform Trees: Vehicle frame transformations
+- gz_topic_name: "/model/prius_hybrid/tf"
+  ros_topic_name: "/tf"
+  gz_type_name: "gz.msgs.Pose_V"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  direction: GZ_TO_ROS
+
+# ==============================================================================
+# Camera Sensors
+# Bridge visual perception data from all 4 Prius cameras to ROS 2 topics
+# ==============================================================================
+# Front Camera
+- gz_topic_name: "/front_camera"
+  ros_topic_name: "/prius/front_camera/image_raw"
+  gz_type_name: "gz.msgs.Image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  direction: GZ_TO_ROS
+
+# Back Camera
+- gz_topic_name: "/back_camera"
+  ros_topic_name: "/prius/back_camera/image_raw"
+  gz_type_name: "gz.msgs.Image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  direction: GZ_TO_ROS
+
+# Left Camera
+- gz_topic_name: "/left_camera"
+  ros_topic_name: "/prius/left_camera/image_raw"
+  gz_type_name: "gz.msgs.Image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  direction: GZ_TO_ROS
+
+# Right Camera
+- gz_topic_name: "/right_camera"
+  ros_topic_name: "/prius/right_camera/image_raw"
+  gz_type_name: "gz.msgs.Image"
+  ros_type_name: "sensor_msgs/msg/Image"
+  direction: GZ_TO_ROS
+
+# Camera Info
+- gz_topic_name: "/camera_info"
+  ros_topic_name: "/prius/camera_info"
+  gz_type_name: "gz.msgs.CameraInfo"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  direction: GZ_TO_ROS
